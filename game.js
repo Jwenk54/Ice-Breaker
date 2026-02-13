@@ -429,10 +429,10 @@
   async function submitScore() {
     const raw = (initialsInput.value || 'AAA').toUpperCase().replace(/[^A-Z]/g, '');
     const initials = (raw + 'AAA').slice(0, 3);
-    const entry = { initials, score: state.coins, levels: state.levelsCompleted, date: Date.now() };
+    const entry = { initials, coins: state.coins, levels: state.levelsCompleted, date: Date.now() };
     const list = JSON.parse(localStorage.getItem('ib_scores') || '[]');
     list.push(entry);
-    list.sort((a, b) => (b.levels - a.levels) || (b.score - a.score));
+    list.sort((a, b) => (b.levels - a.levels) || ((b.coins ?? b.score) - (a.coins ?? a.score)));
     const top = list.slice(0, 5);
     localStorage.setItem('ib_scores', JSON.stringify(top));
     if (supabase) {
@@ -451,11 +451,12 @@
     const top = await fetchScores();
     scoreList.innerHTML = '';
     top.forEach((item, index) => {
+      const coins = item.coins ?? item.score ?? 0;
       const li = document.createElement('li');
       const left = document.createElement('span');
       const right = document.createElement('span');
       left.className = 'score-initials';
-      left.textContent = String(index + 1) + '. ' + item.initials + ' - Level ' + String(item.levels || 0) + ' · ' + String(item.score) + ' coins';
+      left.textContent = String(index + 1) + '. ' + item.initials + ' - Level ' + String(item.levels || 0) + ' · ' + String(coins) + ' coins';
       right.textContent = '';
       li.appendChild(left);
       li.appendChild(right);
@@ -469,7 +470,8 @@
     if (startHighscore) {
       if (top.length > 0) {
         const best = top[0];
-        startHighscore.textContent = 'High Score: ' + best.initials + ' - Level ' + String(best.levels || 0) + ' · ' + String(best.score) + ' coins';
+        const bestCoins = best.coins ?? best.score ?? 0;
+        startHighscore.textContent = 'High Score: ' + best.initials + ' - Level ' + String(best.levels || 0) + ' · ' + String(bestCoins) + ' coins';
       } else {
         startHighscore.textContent = 'High Score: --';
       }
@@ -495,7 +497,7 @@
     }
     const list = JSON.parse(localStorage.getItem('ib_scores') || '[]');
     const filtered = list.filter(item => (item.levels || 0) > 0);
-    filtered.sort((a, b) => (b.levels - a.levels) || (b.score - a.score));
+    filtered.sort((a, b) => (b.levels - a.levels) || ((b.coins ?? b.score) - (a.coins ?? a.score)));
     return filtered.slice(0, 5);
   }
 
