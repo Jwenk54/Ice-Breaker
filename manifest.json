@@ -1,0 +1,12 @@
+{
+  "name": "Ice Breaker",
+  "short_name": "IceBreaker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#dff7ff",
+  "theme_color": "#dff7ff",
+  "icons": [
+    { "src": "assets/sculpture1.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "assets/sculpture2.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}

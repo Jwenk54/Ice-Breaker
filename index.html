@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Ice Breaker</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#dff7ff" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div id="ui">
+    <div id="topbar">
+      <div id="level">Level: <span id="level-num">-</span></div>
+      <div id="freezer">Freezer: <span id="freezer-count">0</span>/10</div>
+      <button id="ice-chunk" class="hidden">
+        <img id="freezer-icon" src="assets/freezer.svg" alt="Freezer" />
+        Open Freezer
+      </button>
+      <div id="lives">Lives: <span id="lives-count">5</span></div>
+      <div id="coins">Coins: <span id="coins-count">0</span></div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div id="controls-hint">Slide to move bumper</div>
+    <div id="life-popup" class="hidden" aria-live="polite">+1 Life</div>
+    <div id="start-overlay" class="overlay">
+      <div class="overlay-card">
+        <div class="overlay-title">How to play</div>
+        <ul id="how-to">
+          <li>Grab bumper and slide</li>
+          <li>Break all ice to clear level</li>
+          <li>100 coins adds 1 life</li>
+          <li>Open freezer to collect sculptures</li>
+          <li>Have fun smashing ice and collecting sculptures</li>
+        </ul>
+        <div id="start-highscore">High Score: --</div>
+        <button id="start-game">Start Game</button>
+      </div>
+    </div>
+    <div id="demo-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="demo-text">Demo: Watch how to play</div>
+      </div>
+    </div>
+    <div id="level-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div id="level-title">Level 1</div>
+        <button id="start-level">Start Level</button>
+        <button id="open-freezer-level" class="hidden">
+          <img id="freezer-icon-level" src="assets/freezer.svg" alt="Freezer" />
+          Open Freezer
+        </button>
+      </div>
+    </div>
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-title">Game Over</div>
+        <div id="final-score">Score: 0</div>
+        <input id="initials" maxlength="3" placeholder="AAA" />
+        <button id="submit-score">Submit Score</button>
+        <div id="scoreboard">
+          <div class="overlay-title">High Scores</div>
+          <ol id="score-list"></ol>
+        </div>
+        <button id="restart-game">Restart</button>
+      </div>
+    </div>
+    <div id="freezer-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div class="overlay-title">Ice Chunk Opened!</div>
+        <img id="sculpture-img" alt="Ice sculpture" />
+        <div id="sculpture-coins">+0 coins</div>
+        <button id="close-freezer">Collect</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
