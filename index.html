@@ -12,13 +12,14 @@
   <div id="ui">
     <div id="topbar">
       <div id="level">Level: <span id="level-num">-</span></div>
-      <div id="freezer">Freezer: <span id="freezer-count">0</span>/10</div>
+      <div id="freezer">Freezer: <span id="freezer-count">0</span>/20</div>
       <button id="ice-chunk" class="hidden">
         <img id="freezer-icon" src="assets/freezer.svg" alt="Freezer" />
         Open Freezer
       </button>
-      <div id="lives">Lives: <span id="lives-count">5</span></div>
+      <div id="lives">Lives: <span id="lives-count">3</span></div>
       <div id="coins">Coins: <span id="coins-count">0</span></div>
+      <button id="collection-btn" title="View Collection">📖 <span id="collection-count">0/11</span></button>
     </div>
     <canvas id="gameCanvas"></canvas>
     <div id="controls-hint">Slide to move bumper</div>
@@ -29,12 +30,13 @@
         <ul id="how-to">
           <li>Grab bumper and slide</li>
           <li>Break all ice to clear level</li>
-          <li>100 coins adds 1 life</li>
+          <li>200 coins adds 1 life</li>
           <li>Open freezer to collect sculptures</li>
           <li>Have fun smashing ice and collecting sculptures</li>
         </ul>
         <div id="start-highscore">High Score: --</div>
         <button id="start-game">Start Game</button>
+        <button id="view-collection-start">View Collection</button>
       </div>
     </div>
     <div id="demo-overlay" class="overlay hidden">
@@ -50,6 +52,7 @@
           <img id="freezer-icon-level" src="assets/freezer.svg" alt="Freezer" />
           Open Freezer
         </button>
+        <button id="view-collection-level">View Collection</button>
       </div>
     </div>
     <div id="gameover-overlay" class="overlay hidden">
@@ -69,8 +72,17 @@
       <div class="overlay-card">
         <div class="overlay-title">Ice Chunk Opened!</div>
         <img id="sculpture-img" alt="Ice sculpture" />
+        <div id="sculpture-name"></div>
         <div id="sculpture-coins">+0 coins</div>
         <button id="close-freezer">Collect</button>
+      </div>
+    </div>
+    <div id="collection-overlay" class="overlay hidden">
+      <div class="overlay-card collection-card">
+        <div class="overlay-title">Sculpture Collection</div>
+        <div id="collection-subtitle">Discover sculptures by opening freezer</div>
+        <div id="collection-grid"></div>
+        <button id="close-collection">Close</button>
       </div>
     </div>
   </div>

@@ -40,6 +40,14 @@
   const scoreList = document.getElementById('score-list');
   const lifePopup = document.getElementById('life-popup');
   const startHighscore = document.getElementById('start-highscore');
+  const collectionBtn = document.getElementById('collection-btn');
+  const collectionCount = document.getElementById('collection-count');
+  const collectionOverlay = document.getElementById('collection-overlay');
+  const collectionGrid = document.getElementById('collection-grid');
+  const closeCollectionBtn = document.getElementById('close-collection');
+  const viewCollectionStartBtn = document.getElementById('view-collection-start');
+  const viewCollectionLevelBtn = document.getElementById('view-collection-level');
+  const sculptureName = document.getElementById('sculpture-name');
 
   const SUPABASE_URL = 'https://ywjeskypbyutwbqyjaej.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl3amVza3lwYnl1dHdicXlqYWVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEwMDI1MDEsImV4cCI6MjA4NjU3ODUwMX0.U9d0oA42RSTpBmb94GVTCkv3FrL1CZBmSD756S8Q3fQ';
@@ -50,7 +58,7 @@
     level: 1,
     freezer: parseInt(localStorage.getItem('ib_freezer') || '0', 10),
     coins: parseInt(localStorage.getItem('ib_coins') || '0', 10),
-    lives: 5,
+    lives: 3,
     nextLifeAt: 100,
     levelsCompleted: 0,
     running: false,
@@ -80,6 +88,12 @@
   closeFreezerBtn.addEventListener('click', () => {
     freezerOverlay.classList.add('hidden');
   });
+  collectionBtn.addEventListener('click', openCollection);
+  viewCollectionStartBtn.addEventListener('click', openCollection);
+  viewCollectionLevelBtn.addEventListener('click', openCollection);
+  closeCollectionBtn.addEventListener('click', () => {
+    collectionOverlay.classList.add('hidden');
+  });
   submitScoreBtn.addEventListener('click', () => { submitScore(); });
   restartGameBtn.addEventListener('click', () => {
     submitScoreBtn.disabled = false;
@@ -90,9 +104,9 @@
   });
 
   function updateIceChunkButton() {
-    if (state.freezer >= 10) { iceChunkBtn.classList.remove('hidden'); }
+    if (state.freezer >= 20) { iceChunkBtn.classList.remove('hidden'); }
     else iceChunkBtn.classList.add('hidden');
-    if (state.freezer >= 10) { openFreezerLevelBtn.classList.remove('hidden'); }
+    if (state.freezer >= 20) { openFreezerLevelBtn.classList.remove('hidden'); }
     else openFreezerLevelBtn.classList.add('hidden');
     freezerCount.textContent = state.freezer;
     coinsCount.textContent = state.coins;
@@ -101,7 +115,7 @@
 
   function resetGameState() {
     state.level = 1;
-    state.lives = 5;
+    state.lives = 3;
     state.freezer = 0;
     state.coins = 0;
     state.nextLifeAt = 100;
@@ -109,11 +123,74 @@
     localStorage.setItem('ib_freezer', String(state.freezer));
     localStorage.setItem('ib_coins', String(state.coins));
     updateIceChunkButton();
+    updateCollectionCount();
+  }
+
+  // Collection system
+  function getDiscoveredSculptures() {
+    const saved = localStorage.getItem('ib_collection');
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  function addDiscoveredSculpture(sculptureFile) {
+    const discovered = getDiscoveredSculptures();
+    if (!discovered.includes(sculptureFile)) {
+      discovered.push(sculptureFile);
+      localStorage.setItem('ib_collection', JSON.stringify(discovered));
+      return true; // newly discovered
+    }
+    return false; // already had it
+  }
+
+  function updateCollectionCount() {
+    const discovered = getDiscoveredSculptures();
+    collectionCount.textContent = discovered.length + '/' + sculptures.length;
+  }
+
+  function openCollection() {
+    renderCollection();
+    collectionOverlay.classList.remove('hidden');
+  }
+
+  function renderCollection() {
+    const discovered = getDiscoveredSculptures();
+    collectionGrid.innerHTML = '';
+    sculptures.forEach(sculpture => {
+      const isDiscovered = discovered.includes(sculpture.file);
+      const item = document.createElement('div');
+      item.className = 'collection-item' + (isDiscovered ? ' discovered' : ' locked');
+      const img = document.createElement('img');
+      img.src = 'assets/' + sculpture.file;
+      img.alt = isDiscovered ? sculpture.name : 'Locked';
+      item.appendChild(img);
+      if (isDiscovered) {
+        const nameDiv = document.createElement('div');
+        nameDiv.className = 'collection-item-name';
+        nameDiv.textContent = sculpture.name;
+        item.appendChild(nameDiv);
+      }
+      collectionGrid.appendChild(item);
+    });
   }
 
   // Load images (sprites)
   const iceSprites = ['ice2.png','ice3.png','ice4.png','ice5.png','ice6.png','ice7.png','ice8.png','ice9.png','ice10.png'];
-  const sculptureSprites = ['sculpture-bear.png','sculpture-penguin.png'];
+  const sculptures = [
+    {file: 'sculpture-apple.png', name: 'apple'},
+    {file: 'sculpture-bear.png', name: 'bear'},
+    {file: 'sculpture-cake.png', name: 'cake'},
+    {file: 'sculpture-cherry.png', name: 'cherry'},
+    {file: 'sculpture-elephant.png', name: 'elephant'},
+    {file: 'sculpture-guitar.png', name: 'guitar'},
+    {file: 'sculpture-lion.png', name: 'lion'},
+    {file: 'sculpture-owl.png', name: 'owl'},
+    {file: 'sculpture-panda.png', name: 'panda'},
+    {file: 'sculpture-penguin.png', name: 'penguin'},
+    {file: 'sculpture-potato.png', name: 'potato'}
+  ];
+  const sculptureSprites = sculptures.map(s => s.file);
+  
+  updateCollectionCount();
   const assets = {
     hammer: 'assets/hammer.png',
     glacier: 'assets/glacier.svg'
@@ -186,7 +263,7 @@
     bumper.x = (W - bumper.w) / 2;
     bumper.y = H - 60;
     hammer.x = W / 2; hammer.y = H / 2;
-    hammer.vx = 120 + L * 22; hammer.vy = -180 - L * 8;
+    hammer.vx = 150 + L * 12.375; hammer.vy = -225 - L * 4.5;
     cubes = [];
     const maxCols = Math.min(10, 4 + Math.floor((state.cubesNeeded) / 2));
     const padding = 4;
@@ -281,8 +358,8 @@
     state.running = false;
     hammer.x = W / 2;
     hammer.y = H / 2;
-    hammer.vx = 120 + state.level * 22;
-    hammer.vy = -180 - state.level * 8;
+    hammer.vx = 150 + state.level * 12.375;
+    hammer.vy = -225 - state.level * 4.5;
     showLevelOverlay(state.level);
   }
 
@@ -397,12 +474,12 @@
   }
 
   function openIceChunk() {
-    if (state.freezer < 10) return;
-    state.freezer -= 10;
+    if (state.freezer < 20) return;
+    state.freezer -= 20;
     const coins = Math.floor(26 + Math.random() * 50);
     state.coins += coins;
-    while (state.coins >= 100) {
-      state.coins -= 100;
+    while (state.coins >= 200) {
+      state.coins -= 200;
       state.lives += 1;
       showLifePopup();
     }
@@ -410,8 +487,17 @@
     localStorage.setItem('ib_coins', String(state.coins));
     updateIceChunkButton();
     playReward();
-    const sculpt = sculptureSprites[Math.floor(Math.random() * sculptureSprites.length)];
-    if (imgs[sculpt]) sculptureImg.src = imgs[sculpt].src; else sculptureImg.src = 'assets/' + sculpt;
+    
+    // Pick random sculpture and mark as discovered
+    const sculptIndex = Math.floor(Math.random() * sculptures.length);
+    const sculpture = sculptures[sculptIndex];
+    const isNew = addDiscoveredSculpture(sculpture.file);
+    updateCollectionCount();
+    
+    if (imgs[sculpture.file]) sculptureImg.src = imgs[sculpture.file].src; 
+    else sculptureImg.src = 'assets/' + sculpture.file;
+    sculptureName.textContent = (isNew ? 'New! ' : '') + sculpture.name;
+    sculptureName.className = isNew ? 'collection-new' : '';
     sculptureCoins.textContent = '+' + coins + ' coins';
     freezerOverlay.classList.remove('hidden');
   }

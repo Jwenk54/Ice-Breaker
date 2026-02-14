@@ -21,8 +21,9 @@ body{background:linear-gradient(#dff7ff,#bfefff);color:var(--text);-webkit-touch
 #how-to li{margin-bottom:6px}
 #start-highscore{margin:6px 0 12px 0;font-weight:700}
 #level-title{font-size:18px;font-weight:800;margin-bottom:10px}
-#start-level,#close-freezer,#start-game{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:160px}
-#open-freezer-level{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:160px;margin-top:8px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+#start-level,#close-freezer,#start-game,#view-collection-start,#view-collection-level{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:200px;display:block;margin:6px auto}
+#view-collection-start,#view-collection-level{background:#5eb3ff}
+#open-freezer-level{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:200px;margin:6px auto;display:flex;align-items:center;gap:8px;justify-content:center}
 #sculpture-img{width:160px;height:160px;object-fit:contain;margin:8px auto}
 #sculpture-coins{font-weight:700;margin-bottom:10px}
 #ice-chunk{display:inline-flex;align-items:center;gap:8px}
@@ -36,12 +37,33 @@ body{background:linear-gradient(#dff7ff,#bfefff);color:var(--text);-webkit-touch
   100%{opacity:0;transform:translate(-50%,-65%) scale(1.05)}
 }
 #initials{margin:10px auto 8px auto;width:120px;text-transform:uppercase;text-align:center;font-size:18px;padding:6px 8px;border-radius:8px;border:1px solid #cfe6f2}
-#submit-score,#restart-game{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:160px;margin-top:6px}
+#submit-score,#restart-game{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:200px;margin:6px auto;display:block}
 #final-score{font-weight:700;margin-bottom:8px}
 #scoreboard{margin-top:10px}
 #score-list{list-style:none;padding:0;margin:8px 0 0 0;text-align:left}
 #score-list li{display:flex;justify-content:space-between;gap:10px;background:#f2fbff;border-radius:8px;padding:6px 10px;margin-bottom:6px;font-weight:600}
 #score-list .score-initials{letter-spacing:1px}
+
+/* Collection */
+#collection-btn{padding:6px 10px;border-radius:8px;border:none;background:rgba(74,163,255,0.2);color:var(--text);font-weight:700;cursor:pointer;font-size:13px;transition:background 0.2s}
+#collection-btn:hover{background:rgba(74,163,255,0.35)}
+.collection-card{max-width:500px;max-height:90vh;overflow-y:auto}
+#collection-subtitle{font-size:12px;color:#666;margin-bottom:12px}
+#collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin:12px 0}
+.collection-item{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f5f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #e0e0e0}
+.collection-item.discovered{background:#fff;border-color:var(--accent)}
+.collection-item img{width:80%;height:80%;object-fit:contain;filter:grayscale(0)}
+.collection-item.locked img{filter:grayscale(1) brightness(0.3)}
+.collection-item.locked::before{content:'\1F512';position:absolute;font-size:24px;opacity:0.8}
+.collection-item-name{font-size:10px;font-weight:600;margin-top:4px;text-transform:capitalize}
+.collection-item.locked .collection-item-name{visibility:hidden}
+.collection-new{animation:collectionPulse 0.6s ease-out}
+@keyframes collectionPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+#sculpture-name{font-weight:700;font-size:16px;margin:6px 0;text-transform:capitalize;color:var(--accent)}
+#close-collection{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700;min-width:200px;margin:10px auto 0 auto;display:block}
 
 /* small devices */
 @media (max-width:420px){
